@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytaint"
+version = "0.1.0"
+description = "Dynamic taint tracking for Python: follow untrusted input to SQL, shell, eval, pickle and file sinks at runtime. By EyalSec."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "EyalSec", email = "support@eyalsec.com"}]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["taint tracking", "dynamic taint analysis", "taint analysis", "python security", "iast", "eyalsec", "es-python", "sql injection", "command injection", "ssrf", "path traversal", "flask", "django", "fastapi"]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Framework :: Flask",
+  "Framework :: Django",
+  "Framework :: FastAPI",
+  "Topic :: Security",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/EyalSec/pytaint"
+Source = "https://github.com/EyalSec/pytaint"
+Issues = "https://github.com/EyalSec/pytaint/issues"
+"Python taint tracking" = "https://eyalsec.com/docs/python-taint-tracking"
+"es-python" = "https://eyalsec.com"
+
+[tool.setuptools.packages.find]
+where = ["src"]
