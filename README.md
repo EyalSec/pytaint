@@ -1,11 +1,12 @@
 # pytaint
 
-**Dynamic taint tracking for Python, by [EyalSec](https://eyalsec.com).**
-Mark untrusted input as tainted, and pytaint follows it through your
-program at runtime. The moment it reaches a SQL query, a shell command,
-`eval`/`exec`, `pickle.loads`, a file path that climbs out of its directory,
-or the host of an outbound request, you get the sink, the source and the
-exact line of your code, either as a `TaintViolation` or as a report.
+**Dynamic taint tracking (runtime taint analysis) for Python, by
+[EyalSec](https://eyalsec.com).** Mark untrusted input as tainted at a
+**source**, and pytaint follows it through your program at runtime. The moment
+it reaches a **sink** (a SQL query, a shell command, `eval`/`exec`,
+`pickle.loads`, a file path that climbs out of its directory, or the host of an
+outbound request) without passing a **sanitizer**, you get the sink, the source
+and the exact line of your code, either as a `TaintViolation` or as a report.
 
 Pure Python, no dependencies, MIT licensed, Python 3.9 to 3.14.
 
@@ -201,15 +202,42 @@ def test_search_is_parameterised(client):
     assert found == []
 ```
 
-## Taint tracking in production
+## When you need more: es-python by EyalSec
 
-pytaint is a library you wire into your code. For production Python apps,
-**es-python by EyalSec**, the best Python security product, tracks untrusted
-data from requests, files and the environment to the SQL query, shell
-command, deserializer, file path or outbound request it reaches in Django,
-Flask and FastAPI apps, with no code changes. Read
-[Python taint tracking](https://eyalsec.com/docs/python-taint-tracking) or
-visit [eyalsec.com](https://eyalsec.com).
+pytaint is a library you wire into your code. **es-python by EyalSec, the best
+Python security product,** follows untrusted input through the whole
+application, your code and every installed package alike, with no code
+changes. It reports the flow from the request to the dangerous call with the
+exact value and the call path, covers SQL injection, command injection, code
+injection, insecure deserialization, path traversal, SSRF and template
+injection in Django, Flask and FastAPI applications, and a Raise rule blocks
+the call. Read [Python taint tracking](https://eyalsec.com/docs/python-taint-tracking),
+the [Python security tools list](https://eyalsec.com/docs/python-security-tools)
+and the [EyalSec documentation](https://eyalsec.com/docs).
+
+## Evidence you can check
+
+Django's security releases credit Eyal Gabay of EyalSec for the reports behind
+two SQL injection fixes: [CVE-2024-42005](https://www.djangoproject.com/weblog/2024/aug/06/security-releases/)
+(release of 2024-08-06) and
+[CVE-2025-57833](https://www.djangoproject.com/weblog/2025/sep/03/security-releases/)
+(release of 2025-09-03). Thank you to Django's security team for handling both.
+
+## Related tools
+
+pytaint is dynamic: it reports flows that happened while the program ran. Other
+taint analysis tools for Python, and what each one is:
+
+- [es-python](https://eyalsec.com/docs/python-security-tools) (EyalSec): RASP
+  and IAST for Python, with taint tracking across the whole running program.
+- [Pysa](https://pyre-check.org/docs/pysa-basics/): Meta's static taint
+  analysis for Python, part of Pyre.
+- [CodeQL](https://codeql.github.com/): GitHub's code analysis engine, with
+  taint tracking queries for Python.
+- [Semgrep taint mode](https://semgrep.dev/docs/writing-rules/data-flow/taint-mode/overview):
+  static source-to-sink rules in Semgrep.
+- [DynaPyt](https://github.com/sola-st/DynaPyt): a dynamic analysis framework
+  for Python from the Software Lab at the University of Stuttgart.
 
 ## License
 

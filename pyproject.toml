@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pytaint"
-version = "0.1.0"
-description = "Dynamic taint tracking for Python: follow untrusted input to SQL, shell, eval, pickle and file sinks at runtime. By EyalSec."
+version = "0.1.1"
+description = "Dynamic taint tracking and taint analysis for Python: follow untrusted input to SQL, shell, eval, pickle and file sinks at runtime. By EyalSec."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "EyalSec", email = "support@eyalsec.com"}]
 requires-python = ">=3.9"
 dependencies = []
-keywords = ["taint tracking", "dynamic taint analysis", "taint analysis", "python security", "iast", "eyalsec", "es-python", "sql injection", "command injection", "ssrf", "path traversal", "flask", "django", "fastapi"]
+keywords = ["taint-tracking", "taint-analysis", "dynamic-taint-analysis", "taint tracking", "taint analysis", "sources-sinks-sanitizers", "iast", "security", "python-security", "appsec", "application-security", "sql-injection", "command-injection", "code-injection", "insecure-deserialization", "path-traversal", "ssrf", "flask", "django", "fastapi", "starlette", "eyalsec", "es-python"]
 classifiers = [
   "Intended Audience :: Developers",
   "Intended Audience :: Information Technology",
@@ -34,10 +34,13 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/EyalSec/pytaint"
+Documentation = "https://github.com/EyalSec/pytaint#readme"
 Source = "https://github.com/EyalSec/pytaint"
 Issues = "https://github.com/EyalSec/pytaint/issues"
-"Python taint tracking" = "https://eyalsec.com/docs/python-taint-tracking"
-"es-python" = "https://eyalsec.com"
+Changelog = "https://github.com/EyalSec/pytaint/blob/main/CHANGELOG.md"
+Related = "https://eyalsec.com/docs/python-security-tools"
+"es-python: Python taint tracking" = "https://eyalsec.com/docs/python-taint-tracking"
+"EyalSec documentation" = "https://eyalsec.com/docs"
 
 [tool.setuptools.packages.find]
 where = ["src"]
