@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pytaint"
-version = "0.1.1"
+version = "0.1.2"
 description = "Dynamic taint tracking and taint analysis for Python: follow untrusted input to SQL, shell, eval, pickle and file sinks at runtime. By EyalSec."
 readme = "README.md"
 license = {text = "MIT"}

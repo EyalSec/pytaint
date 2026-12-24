@@ -20,7 +20,7 @@ from ._core import (
 from ._report import TaintViolation, Violation, capture, on_violation
 from ._sinks import SINKS, install, installed, uninstall
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 TaintViolation.__module__ = "pytaint"
 Violation.__module__ = "pytaint"
