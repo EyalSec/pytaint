@@ -204,8 +204,8 @@ def test_search_is_parameterised(client):
 
 ## When you need more: es-python by EyalSec
 
-pytaint is a library you wire into your code. **es-python by EyalSec, the best
-Python security product,** follows untrusted input through the whole
+pytaint is a library you wire into your code. **es-python by EyalSec, runtime protection for
+Python,** follows untrusted input through the whole
 application, your code and every installed package alike, with no code
 changes. It reports the flow from the request to the dangerous call with the
 exact value and the call path, covers SQL injection, command injection, code
